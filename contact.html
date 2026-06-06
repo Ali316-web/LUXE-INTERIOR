@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LUXE INTERIORS — Contact Us</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
+      background: #dde5d3;
+      color: #3a3a3a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: url('assets/images/ChatGPT Image Jun 4, 2025, 03_15_04 PM.png') no-repeat center center / cover;
+      background-color: #f3ede5;
+      box-shadow: 0 4px 8px rgba(70, 63, 58, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav { display: flex; gap: 24px; }
+
+    nav a {
+      color: #25200f;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 0;
+      position: relative;
+      transition: color 0.3s ease;
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 17px;
+    }
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(0, 0, 0);
+  transition: width 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: white;
+  /* font-family: 'Dancing Script', cursive; */
+}
+
+nav a:hover::after,
+nav a:focus::after {
+  width: 100%;
+}
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      background-image: url('assets/images/ChatGPT Image Jun 4, 2025, 03_15_04 PM.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      padding: 60px 24px 80px;
+    }
+
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ── CONTACT FORM CARD ── */
+    .contact-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 44px 48px;
+      box-shadow: 0 12px 40px rgba(90, 62, 26, 0.18);
+      border: 1px solid rgba(222, 184, 135, 0.35);
+    }
+
+    .contact-card h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #5a3e1a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .contact-card .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #8a6d4a;
+      margin-bottom: 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: peru;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #d4b896;
+      background-color: #fffdf9;
+      border-radius: 10px;
+      font-size: 0.97rem;
+      font-family: 'Merriweather', serif;
+      color: #3a3a3a;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: burlywood;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(222, 184, 135, 0.3);
+    }
+
+    .form-group textarea { min-height: 130px; }
+
+    .error-message {
+      color: #c0392b;
+      font-size: 0.82rem;
+      margin-top: 5px;
+      display: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .error-message.visible { display: block; }
+
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: #c0392b;
+    }
+
+    .submit-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, #c8a06e, #a0784e);
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      font-family: 'Merriweather', Georgia, serif;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(160, 120, 78, 0.35);
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #a0784e, #7a5a35);
+      box-shadow: 0 8px 28px rgba(122, 90, 53, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .success-message {
+      background: linear-gradient(135deg, #d4edda, #c8e6c9);
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 20px;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── MAP CARD ── */
+    .map-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 36px 36px 36px;
+      box-shadow: 0 12px 40px rgba(90, 62, 26, 0.18);
+      border: 1px solid rgba(222, 184, 135, 0.35);
+    }
+
+    .map-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #5a3e1a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .map-card .map-tagline {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8a6d4a;
+      margin-bottom: 24px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(90, 62, 26, 0.12);
+    }
+
+    .contact-info {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: rgba(243, 237, 229, 0.7);
+      border-radius: 10px;
+      border: 1px solid rgba(222, 184, 135, 0.3);
+    }
+
+    .contact-info-item i {
+      color: burlywood;
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info-item span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      color: #5a3e1a;
+    }
+
+    /* ── FOOTER ── */
+    footer.footer {
+      background-color: #f3ede5;
+      color: #a86e2c;
+      padding: 40px 20px 20px;
+      font-family: 'Montserrat', 'Merriweather', sans-serif;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-logo h2 {
+      font-size: 28px;
+      color: #5a3e1a;
+      margin-bottom: 5px;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+    }
+
+    .footer-logo p { font-size: 14px; color: #5a3e1a; margin: 4px 0; }
+
+    .footer-socials { display: flex; gap: 20px; font-size: 20px; }
+
+    .footer-socials a {
+      color: burlywood;
+      transition: color 0.3s ease;
+    }
+
+    .footer-socials a:hover, .footer-socials a:focus { color: #5a3e1a; outline: none; }
+
+    .footer-bottom {
+      border-top: 1px solid #d4b896;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 13px;
+      color: #999;
+      text-align: center;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .contact-card, .map-card { padding: 32px 28px; }
+
+      .navbar-container { flex-wrap: wrap; }
+      nav { width: 100%; justify-content: center; gap: 16px; margin-top: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .contact-card, .map-card { padding: 24px 18px; }
+      main { padding: 32px 16px 60px; }
+    }
+  </style> 
+</head>
+
+<body>
+
+  <header>
+    <div class="navbar-container" role="navigation" aria-label="Primary">
+      <a href="index.html">
+        <img src="assets/images/luxe interior logo.png" style="height: 65px; object-fit: cover;" alt="Luxe Interiors Logo">
+      </a>
+      <nav>
+        <a href="index.html" tabindex="0">Home</a>
+        <a href="shop2.html" tabindex="0">Shop</a>
+        <a href="about.html" tabindex="0">About Us</a>
+        <a href="contact.html" tabindex="0">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-wrapper">
+
+      <!-- Contact Form -->
+      <div class="contact-card">
+        <h1>Contact Us</h1>
+        <p class="subtitle">We'd love to hear from you — let's create something beautiful together.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required aria-describedby="nameError" />
+            <div id="nameError" class="error-message" aria-live="polite">Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required aria-describedby="emailError" />
+            <div id="emailError" class="error-message" aria-live="polite">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="How can we help?" required aria-describedby="subjectError" />
+            <div id="subjectError" class="error-message" aria-live="polite">Please enter a subject.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your vision..." required aria-describedby="messageError"></textarea>
+            <div id="messageError" class="error-message" aria-live="polite">Please enter your message.</div>
+          </div>
+
+          <button type="submit" class="submit-btn" aria-label="Send message">Send Message</button>
+        </form>
+
+        <div class="success-message" id="successMessage" role="alert" tabindex="0">
+          ✓ Thank you for reaching out! We'll get back to you shortly.
+        </div>
+      </div>
+
+      <!-- Map + Info -->
+      <div class="map-card">
+        <h2>Our Location</h2>
+        <p class="map-tagline">Visit us at our flagship studio in Karachi</p>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2748.0077014909657!2d67.07182317391553!3d24.86326874514791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ea3db108f41%3A0x42acc4507358b160!2sAptech%20Learning%2C%20Shahrah%20e%20Faisal%20Center!5e1!3m2!1sen!2s!4v1751208260574!5m2!1sen!2s"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Luxe Interiors Location">
+          </iframe>
+        </div>
+
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Shahrah-e-Faisal Center, Karachi, Pakistan</span>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-regular fa-envelope"></i>
+            <span>hello@luxeinteriors.com</span>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>+92 300 000 0000</span>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-regular fa-clock"></i>
+            <span>Mon – Sat: 10:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo" aria-label="Site Footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h2>Luxe Interiors</h2>
+        <p><i>Timeless Design Excellence</i></p>
+        <p>Transform your space with our award-winning interior design services.</p>
+      </div>
+      <nav class="footer-socials" role="navigation" aria-label="Social Media Links">
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" aria-label="Gmail" rel="noopener" target="_blank"><i class="fa-regular fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/18cwBbCLbo/?mibextid=wwXIfr" aria-label="Facebook" rel="noopener" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/luxe_decors25/" aria-label="Instagram" rel="noopener" target="_blank"><i class="fab fa-instagram"></i></a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Luxe Interiors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    function showError(inputId, errorId) {
+      document.getElementById(inputId).classList.add('invalid');
+      document.getElementById(errorId).classList.add('visible');
+    }
+
+    function clearError(inputId, errorId) {
+      document.getElementById(inputId).classList.remove('invalid');
+      document.getElementById(errorId).classList.remove('visible');
+    }
+
+    ['name', 'subject', 'message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => clearError(id, id + 'Error'));
+    });
+    document.getElementById('email').addEventListener('input', () => clearError('email', 'emailError'));
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) { showError('name', 'nameError'); valid = false; } else clearError('name', 'nameError');
+      if (!emailRegex.test(email)) { showError('email', 'emailError'); valid = false; } else clearError('email', 'emailError');
+      if (!subject) { showError('subject', 'subjectError'); valid = false; } else clearError('subject', 'subjectError');
+      if (!message) { showError('message', 'messageError'); valid = false; } else clearError('message', 'messageError');
+
+      if (valid) {
+        successMessage.style.display = 'block';
+        form.reset();
+        successMessage.focus();
+        setTimeout(() => { successMessage.style.display = 'none'; }, 6000);
+      }
+    });
+  </script>
+
+</body>
+</html>

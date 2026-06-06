@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE INTERIORS</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;600&family=Dancing+Script:wght@500&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+</head>
+
+<body>
+  <header>
+    <div class="navbar-container">
+      <a href="index.html">
+        <img src="assets/images/luxe interior logo.png" style="height: 65px; object-fit: cover;" alt="">
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+          <button class="dropdown-btn">Shop</button>
+          <div class="dropdown-content">
+            <a href="#" data-brand="all" id="all-products-link">All Products</a>
+            <a href="#" data-brand="trademore">Trademore</a>
+            <a href="#" data-brand="luxurio">Luxurio</a>
+            <a href="#" data-brand="homely">Homely</a>
+            <a href="#" data-brand="artisan">Artisan</a>
+            <a href="#" data-brand="urbancraft">UrbanCraft</a>
+            <a href="#" data-brand="naturelo">Naturelo</a>
+            <a href="#" data-brand="royalwood">Royalwood</a>
+          </div>
+        </div>
+        <a href="compare.html" class="a-compare">Compare</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+
+      <button class="cart-btn" aria-label="Open shopping cart" id="cart-toggle-btn" aria-haspopup="true"
+        aria-expanded="false" aria-controls="cart-sidebar">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="material-icons" aria-hidden="true"></span>
+        <span class="cart-count" aria-live="polite" aria-atomic="true" id="cart-count">0</span>
+      </button>
+  </header>
+
+<main>
+    <h1>Premium Home Decor Collection</h1>
+
+    <div class="brand-filter">
+      <button class="brand-btn active" data-brand="all">All Brands</button>
+      <button class="brand-btn" data-brand="trademore">Trademore</button>
+      <button class="brand-btn" data-brand="luxurio">Luxurio</button>
+      <button class="brand-btn" data-brand="homely">Homely</button>
+      <button class="brand-btn" data-brand="artisan">Artisan</button>
+      <button class="brand-btn" data-brand="urbancraft">UrbanCraft</button>
+      <button class="brand-btn" data-brand="naturelo">Naturelo</button>
+      <button class="brand-btn" data-brand="royalwood">Royalwood</button>
+    </div>
+
+    <div class="products-container" id="products-container">
+      <!-- Product cards will be inserted here by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Cleaned Up & Restructured Filters Section -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4 text-center">
+        <h2 class="filter-heading mb-3">Filters</h2>
+        <div class="filter-box p-4">
+          <label for="category-filter" class="form-label d-block text-start mb-2">Select Category:</label>
+          <select class="form-select" id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="lighting">Lighting</option>
+            <option value="Seating">Seating</option>
+            <option value="tables">Tables</option>
+            <option value="decor">Decor</option>
+            <option value="storage">Storage</option>
+            <option value="rugs">Rugs</option>
+            <option value="textiles">Textiles</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="product-grid container mb-5" aria-label="Product listings">
+    <div class="row g-4">
+      <div class="product-card2 item col-12 col-md-6 col-lg-4" data-category="lighting">
+        <div class="card h-100 mx-auto" style="width: 18rem;">
+          <img src="assets/images/elegant lamp.jpg" class="img-card-top" alt="elegant floor lamp">
+          <div class="card-body">
+            <h5 class="card-title">ELEGANT FLOOR LAMP</h5>
+            <p class="card-text">Price; $289.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="lighting">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/crystal chandelier.jpeg" class="img-card-top" alt="Pendent lamp">
+          <div class="card-body">
+            <h5 class="card-title">Crystal Chandelier</h5>
+            <p class="card-text">Price; $899.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="lighting">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/ceramic table lamp.png" class="img-card-top" alt="Pendent lamp">
+          <div class="card-body">
+            <h5 class="card-title">Ceramic Table Lamp</h5>
+            <p class="card-text">Price; $179.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/velvet sofa set.avif" class="img-card-top" alt="leather office chair">
+          <div class="card-body">
+            <h5 class="card-title">Velvet Sofa Set</h5>
+            <p class="card-text">Price; $1299.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/mid centurey arm chair.jpeg" class="img-card-top" alt="oak dining chair">
+          <div class="card-body">
+            <h5 class="card-title">Mid-Century Armchair</h5>
+            <p class="card-text">Price; $499.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="https://cdn.burotime.com/Uploads/header%20gorselleri/move-operasyonel-header.jpg"
+            class="img-card-top" alt="rattan lounge chair">
+          <div class="card-body">
+            <h5 class="card-title">Executive Desk</h5>
+            <p class="card-text">Price; $1499.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/floor pouf.png" class="img-card-top" alt="floor pouf">
+          <div class="card-body">
+            <h5 class="card-title">FLOOR POUF</h5>
+            <p class="card-text">Price; $80.00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/industrial bar  stool.png" class="img-card-top" alt="CUSHIONED BAR STOOL">
+          <div class="card-body">
+            <h5 class="card-title">Industrial Bar Stool</h5>
+            <p class="card-text">Price; 249.99</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card2 item col-4" data-category="Seating">
+        <div class="card" style="width: 18rem;">
+          <img src="assets/images/rattan armchair.jpeg" class="img-card-top" alt="leather sofa set">
+          <div class="card-body">
+            <h5 class="card-title">Rattan Armchair</h5>
+            <p class="card-text">Price; $399.99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="Seating">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/teal outdoor lounge chair.jpeg" class="img-card-top" alt="leather sofa set">
+        <div class="card-body">
+          <h5 class="card-title">Teak Outdoor Lounge Chair</h5>
+          <p class="card-text">Price; $499.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="Seating">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/modular sectional sofa.jpeg" class="img-card-top" alt="leather sofa set">
+        <div class="card-body">
+          <h5 class="card-title">Modular Sectional Sofa</h5>
+          <p class="card-text">Price; $1999.99</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="Seating">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/hanging egg chair.jpeg" class="img-card-top" alt="leather sofa set">
+        <div class="card-body">
+          <h5 class="card-title">Hanging Egg Chair</h5>
+          <p class="card-text">Price; $349.99</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="tables">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/industrial coffe table.jpeg" class="img-card-top" alt="wooden coffe table">
+        <div class="card-body">
+          <h5 class="card-title">Industrial Coffee Table</h5>
+          <p class="card-text">Price; $349.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="tables">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/live edge dining table.jpeg" class="img-card-top" alt="marble dining table">
+        <div class="card-body">
+          <h5 class="card-title">Live Edge Dining Table</h5>
+          <p class="card-text">Price; $2499.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="tables">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/adjustable desk table.jpeg" class="img-card-top" alt="modern sides tables">
+        <div class="card-body">
+          <h5 class="card-title">Adjustable Standing Desk</h5>
+          <p class="card-text">Price; $899.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="tables">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/reclaimed wood console table.jpeg" class="img-card-top" alt="modern sides tables">
+        <div class="card-body">
+          <h5 class="card-title">Reclaimed Wood Console Table</h5>
+          <p class="card-text">Price; $499.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="tables">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/convertible coffe table.jpeg" class="img-card-top" alt="modern sides tables">
+        <div class="card-body">
+          <h5 class="card-title">Convertible Coffee Table</h5>
+          <p class="card-text">Price; $599.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/carved wooden headboard.jpeg" class="img-card-top" alt="glass vase">
+        <div class="card-body">
+          <h5 class="card-title">Carved Wooden Headboard</h5>
+          <p class="card-text">Price; $799.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/handblown glass vase.jpeg" class="img-card-top" alt="hanging planter">
+        <div class="card-body">
+          <h5 class="card-title">Handblown Glass Vase</h5>
+          <p class="card-text">Price; 129.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/ceramic dinner set.jpeg" class="img-card-top" alt="brass candle stick">
+        <div class="card-body">
+          <h5 class="card-title">Ceramic Dinnerware Set</h5>
+          <p class="card-text">Price; $279.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/wall mirror set.png" class="img-card-top" alt="wooden picture frame">
+        <div class="card-body">
+          <h5 class="card-title">Antique Style Mirror</h5>
+          <p class="card-text">Price; $599.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/hand painted tiles.jpeg" class="img-card-top" alt="wooden picture frame">
+        <div class="card-body">
+          <h5 class="card-title">Hand-Painted Tiles</h5>
+          <p class="card-text">Price; $129.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="decor">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/Macramé Wall Hanging.jpeg" class="img-card-top" alt="wooden picture frame">
+        <div class="card-body">
+          <h5 class="card-title">Macramé Wall Hanging</h5>
+          <p class="card-text">Price; $179.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/rustic wall shelf.png" class="img-card-top" alt="minimalist bookshelf">
+        <div class="card-body">
+          <h5 class="card-title">Rustic Wall Shelf</h5>
+          <p class="card-text">Price; $149.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/modern bookshelf.jpeg" class="img-card-top" alt="side board cabinate">
+        <div class="card-body">
+          <h5 class="card-title">Modular Bookshelf System</h5>
+          <p class="card-text">Price; $599.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/bamboo divider.jpeg" class="img-card-top" alt="rustic wall shelf">
+        <div class="card-body">
+          <h5 class="card-title">Bamboo Room Divider</h5>
+          <p class="card-text">Price; $349.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/wall mounted bike rak.jpg" class="img-card-top" alt="woven basket">
+        <div class="card-body">
+          <h5 class="card-title">Wall Mounted Bike Rack</h5>
+          <p class="card-text">Price; $149.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/handwoven basket set.jpeg" class="img-card-top" alt="modern TV stand">
+        <div class="card-body">
+          <h5 class="card-title">Handwoven Basket Set</h5>
+          <p class="card-text">Price; $89.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/ornate jewelry armoire.jpeg" class="img-card-top" alt="modern TV stand">
+        <div class="card-body">
+          <h5 class="card-title">Ornate Jewelry Armoire</h5>
+          <p class="card-text">Price; $799.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="storage">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/hand carved sideboard.jpeg" class="img-card-top" alt="modern TV stand">
+        <div class="card-body">
+          <h5 class="card-title">Hand-Carved Sideboard</h5>
+          <p class="card-text">Price; $2499.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="rugs">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/handwowen jut rug.jpeg" class="img-card-top" alt="plush area rug">
+        <div class="card-body">
+          <h5 class="card-title">Handwoven Jute Rug</h5>
+          <p class="card-text">Price; $199.99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card2 item col-4" data-category="textiles">
+      <div class="card" style="width: 18rem;">
+        <img src="assets/images/knit throw blanket 2.jpeg" class="img-card-top" alt="curtain set">
+        <div class="card-body">
+          <h5 class="card-title">Knit Throw Blanket</h5>
+          <p class="card-text">Price; $89.99</p>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- Modal for product details -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-modal="true" aria-labelledby="cart-header"
+    tabindex="-1">
+    <div class="cart-header">
+      <div id="cart-header">Shopping Cart</div>
+      <button aria-label="Close shopping cart" class="cart-close-btn" id="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items" tabindex="0" aria-live="polite" aria-relevant="additions removals">
+      <!-- Cart items inserted here dynamically -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total" id="cart-total">Total: $0.00</div>
+      <button class="checkout-btn" id="checkout-btn" disabled>Checkout</button>
+    </div>
+  </aside>
+
+
+
+  <footer class="footer" role="contentinfo" aria-label="Site Footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h2>Luxe Interiors</h2>
+        <p><i>Timeless Design Excellence</i></p>
+        <p>Transform your space with our award-winning interior design services.</p>
+      </div>
+      <nav class="footer-socials" role="navigation" aria-label="Social Media Links">
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" aria-label="GMail" rel="noopener"
+          target="_blank"><i class="fa-regular fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/18cwBbCLbo/?mibextid=wwXIfr" aria-label="Facebook" rel="noopener"
+          target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/luxe_decors25/" aria-label="Instagram" rel="noopener" target="_blank"><i
+            class="fab fa-instagram"></i></a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Luxe Interiors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/javascript/shop2.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="assets/javascript/filter.js"></script>
+
+</body>
+
+</html>

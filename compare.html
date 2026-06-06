@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Products</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<header>
+    <div class="navbar-container">
+        <a href="index.html">
+            <img src="assets/images/luxe interior logo.png" style="height: 65px; object-fit: cover;" alt="">
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="code (1).html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+</header>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Compare Products</h2>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <select id="product1" class="form-select">
+                    <option value="">Select Product 1</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select id="product2" class="form-select">
+                    <option value="">Select Product 2</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary " onclick="compareProducts()">Compare</button>
+
+        <div id="comparisonResult" class="mt-4 row"></div>
+    </div>
+
+    <script>
+        let products = [
+            { name: "ELEGANT FLOOR LAMP", img: "assets/images/elegant lamp.jpg", desc: "A stunning floor lamp with a brass finish and hand-blown glass shade." },
+            { name: "Velvet Sofa Set", img: "assets/images/velvet sofa set.avif", desc: "Luxurious 3-seater sofa with premium velvet upholstery and solid oak legs." },
+            { name: "Rustic Wall Shelf", img: "assets/images/rustic wall shelf.png", desc: "Handcrafted wooden shelf with natural imperfections for a rustic charm." },
+            { name: "Ceramic Table Lamp", img: "assets/images/ceramic table lamp.png", desc: "Artisan-crafted ceramic lamp with a soft linen shade. Creates a warm, ambient glow." },
+            { name: "Industrial Coffee Table", img: "assets/images/industrial coffe table.jpeg", desc: "Modern coffee table with metal frame and reclaimed wood top. Combines industrial and rustic elements." },
+            { name: "Mid-Century Armchair", img: "assets/images/mid centurey arm chair.jpeg", desc: "Classic mid-century design with walnut legs and premium leather upholstery." },
+            { name: "Crystal Chandelier", img: "assets/images/crystal chandelier.jpeg", desc: "Statement chandelier with hand-cut crystal elements and brass accents. For dining rooms and foyers." },
+            { name: "Knit Throw Blanket", img: "assets/images/knit throw blanket 2.jpeg", desc: "Chunky knit throw blanket made from 100% merino wool. Perfect for cozy winter nights." },
+            { name: "Live Edge Dining Table", img: "assets/images/live edge dining table.jpeg", desc: "Stunning live edge dining table crafted from a single slab of walnut." },
+            { name: "Carved Wooden Headboard", img: "assets/images/carved wooden headboard.jpeg", desc: "Hand-carved wooden headboard with intricate floral motifs." },
+            { name: "Handwoven Jute Rug", img: "assets/images/handwowen jut rug.jpeg", desc: "Eco-friendly jute rug handwoven by skilled artisans." },
+            { name: "Modular Bookshelf System", img: "assets/images/modern bookshelf.jpeg", desc: "Customizable bookshelf system with powder-coated steel frames and walnut shelves." },
+            { name: "Bamboo Room Divider", img: "assets/images/bamboo divider.jpeg", desc: "Sustainable bamboo room divider with hand-painted floral motifs." },
+            { name: "Executive Desk", img: "https://cdn.burotime.com/Uploads/header%20gorselleri/move-operasyonel-header.jpg", desc: "Solid oak executive desk with leather inlay and brass hardware" },
+            { name: "Handblown Glass Vase", img: "assets/images/handblown glass vase.jpeg", desc: "Unique handblown glass vase with organic shape and subtle color variations." },
+            { name: "Industrial Bar Stool", img: "assets/images/industrial bar  stool.png", desc: "Adjustable height bar stool with cast iron base and distressed leather seat." },
+            { name: "Rattan Armchair", img: "assets/images/rattan armchair.jpeg", desc: "Handwoven rattan armchair with ergonomic design and thick cushion." },
+            { name: "Four Poster Bed", img: "assets/images/four poster bed.jpeg", desc: "Majestic four poster bed crafted from solid mahogany with hand-carved details." },
+            { name: "Ceramic Dinnerware Set", img: "assets/images/ceramic dinner set.jpeg", desc: "Hand-thrown ceramic dinnerware set with organic shapes and matte glaze." },
+            { name: "Wall Mounted Bike Rack", img: "assets/images/wall mounted bike rak.jpg", desc: "Sleek wall-mounted bike rack with integrated shelf." },
+            { name: "Teak Outdoor Lounge Chair", img: "assets/images/teal outdoor lounge chair.jpeg", desc: "Weather-resistant teak lounge chair with adjustable back. Naturally resistant to rot and insects." },
+            { name: "Antique Style Mirror", img: "assets/images/wall mirror set.png", desc: "Hand-finished antique style mirror with distressed gold leaf frame." },
+            { name: "Handwoven Basket Set", img: "assets/images/handwoven basket set.jpeg", desc: "Set of three handwoven seagrass baskets in graduated sizes" },
+            { name: "Hanging Egg Chair", img: "assets/images/modular sectional sofa.jpeg", desc: "Contemporary modular sectional with premium fabric and memory foam cushions." },
+            { name: "Ornate Jewelry Armoire", img: "assets/images/hanging egg chair.jpeg", desc: "Rattan hanging egg chair with thick cushion and weather-resistant fabric." },
+            { name: "Hand-Painted Tiles", img: "assets/images/ornate jewelry armoire.jpeg", desc: "Hand-carved jewelry armoire with velvet-lined drawers and multiple storage compartments." },
+            { name: "Adjustable Standing Desk", img: "assets/images/hand painted tiles.jpeg", desc: "Set of six hand-painted ceramic tiles with traditional motifs." },
+            { name: "Reclaimed Wood Console Table", img: "assets/images/hand painted tiles.jpeg", desc: "Electric height-adjustable standing desk with memory presets. " },
+            { name: "Hand-Carved Sideboard", img: "assets/images/adjustable desk table.jpeg", desc: "Console table crafted from reclaimed pine with visible nail holes and weathering for character." },
+            { name: "Macramé Wall Hanging", img: "assets/images/reclaimed wood console table.jpeg", desc: "Exquisite sideboard with hand-carved floral motifs and inlaid marquetry." },
+            { name: "Convertible Coffee Table", img: "assets/images/hand carved sideboard.jpeg", desc: "Large hand-knotted macramé wall hanging with intricate patterns." },
+            { name: "Modular Sectional Sofa", img: "assets/images/Macramé Wall Hanging.jpeg", desc: "Large hand-knotted macramé wall hanging with intricate patterns." },
+        ];
+
+        let product1Select = document.getElementById("product1");
+        let product2Select = document.getElementById("product2");
+
+        products.forEach(product => {
+            let option1 = document.createElement("option");
+            option1.value = product.name;
+            option1.textContent = product.name;
+            product1Select.appendChild(option1);
+
+            let option2 = document.createElement("option");
+            option2.value = product.name;
+            option2.textContent = product.name;
+            product2Select.appendChild(option2);
+        });
+
+        function compareProducts() {
+            let product1Name = product1Select.value;
+            let product2Name = product2Select.value;
+            let comparisonDiv = document.getElementById("comparisonResult");
+
+            if (!product1Name || !product2Name || product1Name === product2Name) {
+                comparisonDiv.innerHTML = '<p class="text-danger">Please select two different products to compare.</p>';
+                return;
+            }
+
+            let product1 = products.find(p => p.name === product1Name);
+            let product2 = products.find(p => p.name === product2Name);
+
+            comparisonDiv.innerHTML = `
+                <div class="col-md-6">
+                    <div class="card">
+                        <img src="${product1.img}" class="card-img-top" alt="${product1.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product1.name}</h5>
+                            <p class="card-text">${product1.desc}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <img src="${product2.img}" class="card-img-top" alt="${product2.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product2.name}</h5>
+                            <p class="card-text">${product2.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>
